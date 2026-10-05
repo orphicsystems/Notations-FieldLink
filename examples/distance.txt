@@ -1,0 +1,3 @@
+SIMULATED DISTANCE DECLARATION ONLY. No laser instrument was connected.
+From synthetic-asset/point-a to synthetic-asset/point-b: 1250 mm.
+This text is retained as opaque evidence; FieldLink does not parse its values.

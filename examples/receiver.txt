@@ -1,0 +1,4 @@
+SIMULATED RECEIVER DECLARATION ONLY. No receiver was connected.
+Position A: latitude 0.0 degree, longitude 0.0 degree; ellipsoidal height 12.5 m.
+Position B: latitude 0.0001 degree, longitude 0.0001 degree; height unknown.
+Receiver-native time: illustrative GPS week/time string, no conversion performed.

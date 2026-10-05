@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notation-fieldlink"
+version = "0.1.0"
+description = "Offline spatial field evidence for the Notation Link family"
+requires-python = ">=3.11"
+dependencies = ["notation-link-core @ git+https://github.com/atomtrapping/Notations-MachineLink.git@66f8a53233f6302f4c3c42293fd0a9995338e6e6"]
+
+[project.scripts]
+fieldlink = "notation_fieldlink.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
