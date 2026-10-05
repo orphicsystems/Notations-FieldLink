@@ -59,3 +59,10 @@ There is no CRS lookup or transformation, geoid correction, GPS/UTC conversion, 
 ## Development boundaries
 
 Only newly authored public code and synthetic fixtures belong here. Keep customer captures, private instrument profiles, credentials and GaugeLink implementation details out. No software license has been selected; public visibility alone is not a license grant. NET remains a separately maintained project with its own terms.
+
+
+## Shared durable offline delivery
+
+This adapter now pins shared `notation-link-core` 0.2.0 at an immutable public commit. Its `link-runtime` CLI queues the existing capture without changing domain evidence, prepares one NET-native artifact, and acknowledges delivery only after durable NET workspace persistence and actual source readback. Crash retries retain one accepted source. Firmware/gateware/configuration and clock declarations remain unverified; unknown calibration is preserved.
+
+Use `link-runtime enqueue CAPTURE.json --outbox output/outbox.sqlite --key YOUR_CAPTURE_KEY --enqueued-at 2026-10-05T12:00:00Z`, then follow the [shared runtime workflow and limits](https://github.com/atomtrapping/Notations-MachineLink/blob/beffe01fc4c92b1c762b0e72905da81437ec9a4d/docs/offline-runtime.md). NET synchronization requires a compatible NET installation and an exclusively used local POSIX workspace. No telemetry, external sharing, live hardware, or device control is added here.
