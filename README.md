@@ -2,40 +2,60 @@
 
 **Connect field measurements to spatial assets.**
 
-FieldLink brings heterogeneous field observations into one traceable record: GNSS positions, laser measurements, photographs, timestamps, coordinate reference declarations, receiver-quality metadata, and asset identity.
+FieldLink is the spatial-acquisition member of the **Notation Link** retrofit-instrument family: keep useful equipment, own your data, add capability. It connects declared positions, dimensions and image references to an identified spatial asset without silently choosing a datum, inventing survey accuracy, or turning a capture into a legal boundary.
 
-The product preserves how a coordinate or dimension entered a CAD/GIS workflow. It does not silently choose a datum, infer survey accuracy, or turn a field capture into a legal boundary.
+## Working v0 foundation
 
-## Where this fits
+This branch provides an offline Python library and CLI:
 
-**Notation Link** is one retrofit-instrument connectivity family. Keep useful equipment, own your data, add capability.
+- Ingest a JSON manifest and retain the exact original manifest and supporting file bytes
+- Preserve two horizontal coordinates, declared CRS identifier, axis order and units
+- Keep altitude separate, with ellipsoidal/orthometric/unknown reference, vertical CRS and geoid-model declarations
+- Keep receiver-native time separate from acquisition timestamps and the acquisition clock
+- Preserve declared receiver quality, distances and opaque image references
+- Inspect the resulting capture for structural and manifest consistency
+- Optionally ask a separately installed, compatible NET build to retain the capture
 
-| Product | Connection |
+The included files are entirely synthetic. No device is connected, no receiver format is decoded, and no image is analyzed. Observations are caller-supplied declarations associated with source files, not values independently extracted from those files. Retaining them does not verify their truth.
+
+## Run it
+
+Python 3.11+ and Git are required for installation. The shared `notation-link-core` dependency is pinned to a public MachineLink commit; this is a prototype dependency, not a published PyPI release.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+python -m unittest discover -s tests -v
+
+fieldlink ingest examples/field_manifest.json --output output/capture.json
+fieldlink inspect output/capture.json
+```
+
+Output files are create-only: use a new filename for another run. The API is `notation_fieldlink.ingest(path)` and `notation_fieldlink.validate(capture)`; both return the validated capture. Malformed declarations raise `ValueError`; filesystem problems can raise `OSError`. CLI refusal returns exit code 2 and a JSON reason, without an output capture.
+
+See the [manifest contract](docs/manifest-contract.md), [architecture and roadmap](docs/architecture.md), and [optional NET handoff](docs/net-handoff.md).
+
+## One family, one evidence substrate
+
+| Project | Responsibility |
 | --- | --- |
-| GaugeLink | Gauge → QC/metrology inspection record |
-| [MachineLink](https://github.com/atomtrapping/Notation-MachineLink) | Instrument or machine → synchronized data record |
+| GaugeLink | Gauge → QC/metrology inspection record; private implementation remains separate |
+| [MachineLink](https://github.com/atomtrapping/Notations-MachineLink) | Instrument or machine → synchronized data record; hosts the shared acquisition SDK |
 | [ThermalLink](https://github.com/atomtrapping/Notations-ThermalLink) | Thermal instrument → asset inspection |
-| [FieldLink](https://github.com/atomtrapping/Notations-FieldLink) | Measurement/location → spatial asset |
+| FieldLink | Measurement/location → spatial asset |
+| [Notation Engineering Terminal (NET)](https://github.com/atomtrapping/Notations-Engineering-Terminal) | Computational and evidence substrate: native artifact identities, retention, validation and downstream workspaces |
 
-[Notation Engineering Terminal (NET)](https://github.com/atomtrapping/Notations-Engineering-Terminal) is the common computational and evidence substrate. Link adapters preserve acquisition context; NET owns evidence identities, retention, validation, and downstream workspaces. These projects do not introduce another computation engine, evidence store, or proof authority. ConditionLink is a future family direction, not an implemented product here.
+FieldLink does not create a competing evidence store, hashing authority, solver, proof engine or control plane. ConditionLink is a future family direction, not an implemented product.
 
-## First build
-
-- Retain measurements, photographs, source files, and spatial asset context
-- Preserve CRS identifiers, axis order, horizontal units, time scale, and receiver quality
-- Keep ellipsoidal and orthometric height and geoid-model declarations distinct
-- Refuse unsupported coordinate transformations rather than inventing them
-
-An offline Python core and CLI are being developed in the initial draft pull request. This main-branch landing page establishes the product and safety boundaries; it does not claim a shipped hardware integration.
+The intended company/product home is `notations.io`; `notation.systems` is intended for NET and Dashplate operations. This repository does not imply that either service has been deployed.
 
 ## Honest instrument states
 
-Connection, data availability, and procedure qualification are independent. A file that parses successfully does not establish a physical connection, trustworthy calibration, sufficient uncertainty, procedural fitness, or permission to control equipment. Physical hardware is unverified in the first build. Synthetic examples must remain labelled synthetic.
+Connection, data availability and procedure qualification are independent. Offline captures always report `connected=false`, `procedure_qualified=false` and `physical_hardware_verified=false`. `data_available` says only whether declared observations are present. Calibration, uncertainty and procedure declarations may remain `null` when unknown. Receiver-reported accuracy is not verified measurement uncertainty.
 
-## Interface direction
-
-A retro-digital instrument character with clear hierarchy, restrained colour, readable units, and visible uncertainty. Dashplate is the future presentation surface where it earns its place; no decorative dashboard is required to establish the acquisition contract.
+There is no CRS lookup or transformation, geoid correction, GPS/UTC conversion, CAD/GIS exporter, boundary certification, hardware driver, durable device buffer, wire protocol, dashboard, firmware or gateware in v0. See the roadmap before treating product direction as shipped capability.
 
 ## Development boundaries
 
-Only newly authored public code and synthetic fixtures belong in this repository. Private instrument profiles, customer captures, credentials, and GaugeLink implementation details must stay out. No software license has been selected yet; public visibility alone is not a license grant.
+Only newly authored public code and synthetic fixtures belong here. Keep customer captures, private instrument profiles, credentials and GaugeLink implementation details out. No software license has been selected; public visibility alone is not a license grant. NET remains a separately maintained project with its own terms.

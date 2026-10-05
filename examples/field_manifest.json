@@ -1,0 +1,131 @@
+{
+  "capture_id": "synthetic-field-capture-001",
+  "captured_at": "2026-01-01T12:01:00Z",
+  "context": {
+    "instrument": {
+      "id": "synthetic-field-kit",
+      "model": "no physical instrument"
+    },
+    "clock": {
+      "id": "synthetic-acquisition-clock",
+      "time_scale": "UTC"
+    },
+    "procedure": null,
+    "calibration": null,
+    "uncertainty": null,
+    "source_kind": "simulated",
+    "spatial_asset": {
+      "id": "synthetic-asset",
+      "description": "Synthetic example only; no real location or legal boundary"
+    }
+  },
+  "sources": [
+    {
+      "source_id": "receiver",
+      "path": "receiver.txt",
+      "media_type": "text/plain",
+      "role": "receiver_recording"
+    },
+    {
+      "source_id": "distance",
+      "path": "distance.txt",
+      "media_type": "text/plain",
+      "role": "measurement_recording"
+    },
+    {
+      "source_id": "image",
+      "path": "synthetic-image.ppm",
+      "media_type": "image/x-portable-pixmap",
+      "role": "photograph"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "position-a",
+      "source_id": "receiver",
+      "observed_at": "2026-01-01T12:00:00+00:00",
+      "clock_id": "synthetic-acquisition-clock",
+      "kind": "position",
+      "coordinates": [
+        0.0,
+        0.0
+      ],
+      "crs": {
+        "id": "EPSG:4326",
+        "axis_order": [
+          "latitude",
+          "longitude"
+        ],
+        "horizontal_unit": "degree"
+      },
+      "altitude": {
+        "value": 12.5,
+        "unit": "m",
+        "reference": "ellipsoidal",
+        "vertical_crs": null,
+        "geoid_model": null
+      },
+      "receiver_quality": {
+        "fix_type": "simulated",
+        "satellites": null,
+        "hdop": null,
+        "reported_horizontal_accuracy_m": null,
+        "correction_age_s": null
+      },
+      "source_time": {
+        "value": "GPS-week:2399;seconds:388818",
+        "scale": "GPS"
+      }
+    },
+    {
+      "observation_id": "position-b",
+      "source_id": "receiver",
+      "observed_at": "2026-01-01T12:00:00+00:00",
+      "clock_id": "synthetic-acquisition-clock",
+      "kind": "position",
+      "coordinates": [
+        0.0001,
+        0.0001
+      ],
+      "crs": {
+        "id": "EPSG:4326",
+        "axis_order": [
+          "latitude",
+          "longitude"
+        ],
+        "horizontal_unit": "degree"
+      },
+      "altitude": null,
+      "receiver_quality": {
+        "fix_type": "simulated",
+        "satellites": null,
+        "hdop": null,
+        "reported_horizontal_accuracy_m": null,
+        "correction_age_s": null
+      },
+      "source_time": {
+        "value": "GPS-week:2399;seconds:388818",
+        "scale": "GPS"
+      }
+    },
+    {
+      "observation_id": "distance-a-b",
+      "source_id": "distance",
+      "observed_at": "2026-01-01T12:00:01Z",
+      "clock_id": "synthetic-acquisition-clock",
+      "kind": "distance",
+      "value": 1250,
+      "unit": "mm",
+      "from_asset_point": "synthetic-asset/point-a",
+      "to_asset_point": "synthetic-asset/point-b"
+    },
+    {
+      "observation_id": "image-reference",
+      "source_id": "image",
+      "observed_at": "2026-01-01T12:00:02Z",
+      "clock_id": "synthetic-acquisition-clock",
+      "kind": "photo_reference",
+      "caption": "Synthetic 2 x 2 color reference, not a real field photograph."
+    }
+  ]
+}
